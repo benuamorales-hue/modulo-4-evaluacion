@@ -1,0 +1,21 @@
+const mongoose = require('mongoose');
+const { Schema } = mongoose;
+
+const UserSchema = new Schema({
+    email: { type: String, required: true, unique: true },
+    password: { type: String, required: true },
+    passwordResetToken: String,
+    passwordResetTokenExpires: Date,
+    verificado: { type: Boolean, default: false }
+});
+
+const TokenSchema = new Schema({
+    userId: { type: Schema.Types.ObjectId, required: true, ref: 'User' },
+    token: { type: String, required: true },
+    createdAt: { type: Date, default: Date.now }
+});
+
+module.exports = { 
+    User: mongoose.model('User', UserSchema),
+    Token: mongoose.model('Token', TokenSchema)
+};
